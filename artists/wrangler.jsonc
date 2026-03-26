@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "music-artists",
+  "account_id": "0576e824e4288eb980abd06923bc5905",
+  "main": "./src/index.ts",
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "music-artists-db",
+      "database_id": "e2281b1f-50ed-461b-847f-1c78cd1c1c33",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "604eb91daa3546a68627e1cb34d310ca"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

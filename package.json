@@ -1,0 +1,15 @@
+{
+  "name": "music-microfrontends",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && cd router && npm install && cd ../site && npm install && cd ../artists && npm install",
+    "migrate": "npx wrangler d1 migrations apply music-artists-db --local --config artists/wrangler.jsonc --persist-to ./router/.wrangler/state",
+    "dev": "npx wrangler dev -c router/wrangler.jsonc -c site/wrangler.jsonc -c artists/wrangler.jsonc",
+    "dev:router": "cd router && npx wrangler dev",
+    "dev:site": "cd site && npx wrangler dev",
+    "dev:artists": "cd artists && npx wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

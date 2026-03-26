@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Wrangler local dev state (D1, KV, cache, etc.)
+.wrangler/
+
+# Wrangler build output
+dist/
+worker-dist/
+
+# TypeScript build output
+*.js.map
+
+# Environment variables — never commit secrets
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# macOS
+.DS_Store
+
+# Editor directories
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

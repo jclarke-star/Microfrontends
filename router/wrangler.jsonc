@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "music-router",
+  "account_id": "0576e824e4288eb980abd06923bc5905",
+  "main": "./src/index.ts",
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "services": [
+    {
+      "binding": "SITE_WORKER",
+      "service": "music-site"
+    },
+    {
+      "binding": "ARTISTS_WORKER",
+      "service": "music-artists"
+    }
+  ],
+  "vars": {
+    "ROUTES": "{\"smoothTransitions\":true,\"routes\":[{\"binding\":\"ARTISTS_WORKER\",\"path\":\"/artists\",\"preload\":true},{\"binding\":\"SITE_WORKER\",\"path\":\"/\"}]}"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
